@@ -26,7 +26,7 @@ install_deps() {
   info "Installing dependencies for $OS"
   if [[ "$OS" == "Darwin" ]]; then
     command -v brew >/dev/null || { info "Install Homebrew first: https://brew.sh"; return; }
-    brew install starship zsh-autosuggestions nvm fzf || true
+    brew install zsh-autosuggestions nvm fzf || true
     brew install stanmarek/tap/ghost-complete || true   # macOS-only autocomplete
     command -v ghost-complete >/dev/null && ghost-complete install || true
   elif [[ "$OS" == "Linux" ]]; then
@@ -39,8 +39,6 @@ install_deps() {
       $SUDO pacman -S --needed --noconfirm zsh zsh-autosuggestions git curl fzf
     fi
     # Best-effort (|| true): a network/install hiccup must not abort linking.
-    command -v starship >/dev/null || \
-      sh -c "$(curl -fsSL https://starship.rs/install.sh)" -- -y || true
     # nvm's installer REQUIRES bash — running it under sh aborts with an error.
     [[ -d "$HOME/.nvm" ]] || \
       bash -c "$(curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh)" || true
@@ -67,13 +65,9 @@ link_configs() {
   backup_and_link "$DOTFILES/bin/siesta"            "$HOME/.local/bin/siesta"
   backup_and_link "$DOTFILES/bin/siesta-config"     "$HOME/.local/bin/siesta-config"
   backup_and_link "$DOTFILES/bin/forgej"            "$HOME/.local/bin/forgej"
-  backup_and_link "$DOTFILES/bin/starship-preset"   "$HOME/.local/bin/starship-preset"
   # Claude's allow rule runs the launcher from this path.
   mkdir -p "$HOME/forge-data/bin"
   backup_and_link "$DOTFILES/bin/forgej"            "$HOME/forge-data/bin/forgej"
-  backup_and_link "$DOTFILES/config/starship.toml"  "$HOME/.config/starship.toml"
-  backup_and_link "$DOTFILES/config/starship/presets" "$HOME/.config/starship/presets"
-  backup_and_link "$DOTFILES/zsh/starship-preset.zsh" "$HOME/.config/starship/starship-preset.zsh"
   backup_and_link "$DOTFILES/git/gitconfig"         "$HOME/.gitconfig"
   if [[ ! -f "$HOME/.gitconfig.local" ]]; then
     : > "$HOME/.gitconfig.local"

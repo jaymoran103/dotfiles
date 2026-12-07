@@ -1,6 +1,6 @@
 # dotfiles
 
-Portable zsh + Ghostty + starship setup for macOS and Linux.
+Portable zsh + Ghostty setup for macOS and Linux.
 
 Plus cool stuff I built.
 
@@ -18,7 +18,6 @@ Plus cool stuff I built.
 | `bin/color-pick` | `~/.local/bin/color-pick` | Colour picker any script or TUI can call — see below |
 | `bin/hue-pick` | `~/.local/bin/hue-pick` | Pick hue families for categories, raw or as a TUI; hues in `config/hue-pick/hues.json` · see `docs/pickers.md` |
 | `bin/siesta`, `bin/siesta-config` | `~/.local/bin/` | Waves on a beach in ASCII, a slow frame at a time; colours from `hue-pick` — see below |
-| `config/starship.toml` | `~/.config/starship.toml` | Prompt |
 | `git/gitconfig` | `~/.gitconfig` | Identity + `include` of untracked `~/.gitconfig.local` |
 
 ## Install
@@ -51,11 +50,10 @@ corepack enable                           # 6. enable pnpm
 It also has a `pacman` (Arch) branch that's untested, and **no `dnf` (Fedora/RHEL)
 branch** — on those, install the two packages by hand:
 `zsh zsh-autosuggestions`, then re-run `./install.sh link`. Everything else
-(starship, nvm, symlinks, the shell config) is distro-independent and works as-is.
+(nvm, symlinks, the shell config) is distro-independent and works as-is.
 
 ## Dependencies (installed by `install.sh`)
 
-- **starship** — prompt
 - **zsh-autosuggestions** — inline history suggestions
 - **nvm** — Node version manager (lazy-loaded)
 - **ghost-complete** — *macOS-only* terminal autocomplete (skipped on Linux; the
